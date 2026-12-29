@@ -222,3 +222,19 @@ button { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+
+/* Enquadramento das miniaturas: preservar os rostos nas fotos selecionadas.
+   As imagens originais permanecem intactas; apenas a janela de recorte muda. */
+.photo-tile[data-lightbox$="02-spfc.png"] img {
+  object-position: center top;
+}
+.photo-tile[data-lightbox$="03-blue-shirt.png"] img {
+  object-position: center 18%;
+}
+.photo-tile[data-lightbox$="07-gym.png"] img {
+  object-position: center 22%;
+}
+.photo-tile[data-lightbox$="08-formal.png"] img {
+  object-position: center 8%;
+}
