@@ -346,3 +346,8 @@ button { font: inherit; }
     transform: none;
   }
 }
+
+/* Mantém o movimento de hover mesmo depois que o elemento revela no scroll. */
+.story-card.reveal.visible:hover { transform: translateY(-5px); }
+.photo-tile.reveal.visible:hover,
+.photo-tile.reveal.visible:focus-visible { transform: translateY(-3px); }
