@@ -22,6 +22,7 @@ A página é responsiva e mantém a galeria fotográfica, a carta expansível, o
 .
 ├── index.html
 ├── styles.css
+├── effects-3d.css
 ├── script.js
 └── assets/
     ├── 01-ray-selfie.png
