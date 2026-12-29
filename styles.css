@@ -804,3 +804,122 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .reveal { opacity: 1; transform: none; }
   .cover-layout > *, .cover-bottomline { animation: none !important; }
 }
+
+
+/* Refinamento profissional: estados claros, sem depender de animações para revelar conteúdo. */
+.reveal {
+  opacity: 1;
+  transform: none;
+}
+.js-enabled .reveal {
+  opacity: 0;
+  transform: translateY(22px);
+}
+.js-enabled .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.main-nav a[aria-current="location"] {
+  color: var(--ink);
+}
+.main-nav a[aria-current="location"]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.letter-object {
+  transition: transform .55s var(--ease), box-shadow .55s ease;
+}
+.letter-object.is-open {
+  transform: translateY(-3px) rotate(0);
+  box-shadow: 12px 14px 0 rgba(2,10,20,.16), 0 38px 95px rgba(0,0,0,.24), inset 0 1px 0 white;
+}
+.letter-object.is-open .letter-seal {
+  transform: rotate(9deg) scale(1.04);
+}
+.letter-seal {
+  transition: transform .5s var(--ease), background .3s ease;
+}
+.letter-message {
+  transform-origin: top center;
+}
+.lightbox-figure img {
+  transition: opacity .22s ease, transform .35s var(--ease);
+}
+.lightbox-figure img.is-loading {
+  opacity: .25;
+  transform: scale(.985);
+}
+.lightbox-title {
+  text-align: center;
+}
+.footer-share {
+  display: grid;
+  justify-items: start;
+  gap: 5px;
+}
+.share-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 1px solid rgba(7,24,45,.28);
+  color: var(--ink);
+  background: transparent;
+  font: 500 8px var(--mono);
+  letter-spacing: .12em;
+  cursor: pointer;
+  transition: color .2s ease, border-color .2s ease;
+}
+.share-control span {
+  color: var(--blue);
+  font: 16px var(--sans);
+  transition: transform .25s var(--ease);
+}
+.share-control:hover {
+  color: var(--blue);
+  border-color: var(--blue);
+}
+.share-control:hover span {
+  transform: translate(2px,-2px);
+}
+.share-feedback {
+  min-height: 10px;
+  color: var(--muted);
+  font: 7px var(--mono);
+  letter-spacing: .08em;
+}
+.memory-photo:focus-visible {
+  outline-offset: 5px;
+  z-index: 2;
+}
+@media (max-width: 680px) {
+  .photo-caption {
+    flex-wrap: wrap;
+    align-content: end;
+    line-height: 1.05;
+    font-size: 19px;
+  }
+  .photo-caption small {
+    flex: 0 0 100%;
+    margin-bottom: 2px;
+  }
+  .footer-share {
+    grid-column: 1 / -1;
+  }
+  .share-feedback {
+    min-height: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js-enabled .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .letter-object,
+  .letter-seal,
+  .lightbox-figure img,
+  .share-control span {
+    transition: none !important;
+  }
+}
