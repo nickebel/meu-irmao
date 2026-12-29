@@ -5,8 +5,8 @@ const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
 const memory = Number(navigator.deviceMemory || 0);
 const cores = Number(navigator.hardwareConcurrency || 0);
 const saveData = Boolean(navigator.connection && navigator.connection.saveData);
-const lowPowerDevice = saveData || (memory > 0 && memory <= 4 && cores > 0 && cores <= 4) ||
-  (coarsePointer && cores > 0 && cores <= 4 && memory === 0);
+const lowPowerDevice = saveData || (memory > 0 && memory <= 4) ||
+  (coarsePointer && cores > 0 && cores <= 4);
 const webglAvailable = (() => {
   try {
     const canvas = document.createElement("canvas");
