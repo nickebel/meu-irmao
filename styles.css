@@ -573,3 +573,17 @@ to { opacity: 1; transform: rotate(8deg) scale(1); }
   .portal-letter::after { transition: none; }
   .portal-letter:focus-visible::after { opacity: .65; transform: translate(-50%,-50%) scale(1.05); }
 }
+
+
+/* Em aparelhos de baixo desempenho, o álbum permanece estático e leve. */
+html.three-lite-mode .reveal,
+html.three-lite-mode .reveal.visible {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+html.three-lite-mode .hero-copy > *,
+html.three-lite-mode .hero-photo-frame,
+html.three-lite-mode .hero-sticker {
+  animation: none !important;
+}
