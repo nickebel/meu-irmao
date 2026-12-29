@@ -50,8 +50,19 @@ lightbox?.addEventListener("click", (event) => {
   if (event.target === lightbox) closeLightbox();
 });
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && lightbox && !lightbox.hidden) closeLightbox();
+  if (!lightbox || lightbox.hidden) return;
+
+  if (event.key === "Escape") {
+    closeLightbox();
+  } else if (event.key === "Tab") {
+    // O botão de fechar é o único controle do diálogo.
+    event.preventDefault();
+    closeLightboxButton?.focus();
+  }
 });
+
+const currentYear = document.getElementById("current-year");
+if (currentYear) currentYear.textContent = String(new Date().getFullYear());
 
 const revealItems = document.querySelectorAll(".section-heading, .gallery-heading, .blue-intro-grid, .blue-photo-strip, .story-card, .thank-you h2, .thank-you-copy, .photo-tile, .letter-label, .letter-content, .footer");
 if ("IntersectionObserver" in window) {
@@ -110,17 +121,32 @@ async function init3DEffects() {
   let THREE;
   try {
     THREE = await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js");
-  } catch {
+  } catch (error) {
+    console.warn("Os efeitos 3D não puderam ser carregados. A versão estática continuará disponível.", error);
     document.documentElement.classList.add("is-static-fallback");
     return;
   }
 
   if (document.fonts && document.fonts.ready) {
-    await document.fonts.ready;
+    try {
+      await document.fonts.ready;
+    } catch {
+      // A página continua funcional mesmo se as fontes externas falharem.
+    }
   }
 
-  initRayPortal(THREE);
-  initSpiralGallery(THREE);
+  try {
+    initRayPortal(THREE);
+  } catch (error) {
+    console.warn("O portal 3D não pôde ser iniciado. A fotografia estática será exibida.", error);
+    document.documentElement.classList.add("is-static-fallback");
+  }
+
+  try {
+    initSpiralGallery(THREE);
+  } catch (error) {
+    console.warn("A galeria 3D não pôde ser iniciada. A grade de fotos continuará disponível.", error);
+  }
 }
 
 // EFEITO 10: PORTAL NA LETRA ("RAY")
@@ -291,6 +317,7 @@ function initRayPortal(THREE) {
 
   resize();
   updateScrollProgress();
+  section.classList.add("webgl-active");
   animate();
 }
 
@@ -307,9 +334,6 @@ function initSpiralGallery(THREE) {
 
   const tiles = Array.from(gallerySection.querySelectorAll(".photo-grid .photo-tile"));
   if (!tiles.length) return;
-
-  stage.hidden = false;
-  gallerySection.classList.add("spiral-active");
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
@@ -485,6 +509,8 @@ function initSpiralGallery(THREE) {
   observer.observe(stage);
 
   window.addEventListener("resize", resize);
+  stage.hidden = false;
+  gallerySection.classList.add("spiral-active");
   resize();
 }
 
