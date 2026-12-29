@@ -351,3 +351,233 @@ button { font: inherit; }
 .story-card.reveal.visible:hover { transform: translateY(-5px); }
 .photo-tile.reveal.visible:hover,
 .photo-tile.reveal.visible:focus-visible { transform: translateY(-3px); }
+
+
+/* Portal tipográfico: a primeira letra de "família" vira uma entrada interativa. */
+.portal-letter {
+  display: inline;
+  position: relative;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  cursor: zoom-in;
+  -webkit-tap-highlight-color: transparent;
+  transition: color .25s ease, text-shadow .25s ease;
+}
+.portal-letter::after {
+  content: "";
+  position: absolute;
+  width: 1.12em;
+  height: 1.12em;
+  left: 50%;
+  top: 51%;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%,-50%) scale(.68);
+  transition: opacity .3s ease, transform .3s ease;
+  pointer-events: none;
+}
+.portal-letter:hover,
+.portal-letter:focus-visible {
+  color: #789fff;
+  text-shadow: 0 0 24px #789fff66;
+  outline: none;
+}
+.portal-letter:hover::after,
+.portal-letter:focus-visible::after {
+  opacity: .65;
+  transform: translate(-50%,-50%) scale(1.16);
+}
+.portal-hint {
+  margin: 13px 0 0;
+  color: #8a9aaf;
+  font-size: 8px;
+  line-height: 1.5;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+.portal-hint::before {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 1px;
+  margin: 0 9px 3px 0;
+  background: var(--electric);
+}
+
+/* Galeria em espiral. O mosaico original permanece como alternativa estática. */
+.spiral-stage {
+  display: none;
+  position: relative;
+  width: 100%;
+  height: clamp(430px, 53vw, 650px);
+  margin: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 46%, #294d78 0%, #17365a 34%, #102947 68%, #0b1d34 100%);
+  border: 1px solid #294a70;
+  box-shadow: 0 24px 70px #122c4f17;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.spiral-stage:active { cursor: grabbing; }
+.spiral-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+.gallery.spiral-ready .spiral-stage { display: block; }
+.gallery.spiral-ready .photo-grid { display: none; }
+.spiral-instruction {
+  position: absolute;
+  z-index: 2;
+  left: 22px;
+  bottom: 19px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #d6e5f5;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .15em;
+  pointer-events: none;
+}
+.spiral-grip { display: flex; gap: 3px; align-items: center; height: 16px; }
+.spiral-grip i {
+  display: block;
+  width: 2px;
+  height: 11px;
+  border-radius: 2px;
+  background: #8fb9df;
+  opacity: .9;
+}
+.spiral-grip i:nth-child(2) { height: 16px; }
+.spiral-counter {
+  position: absolute;
+  right: 22px;
+  bottom: 19px;
+  color: #8daac8;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  pointer-events: none;
+}
+.spiral-stage:focus-visible { outline: 2px solid #8fb9df; outline-offset: 4px; }
+.spiral-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid #ffffff0c;
+  pointer-events: none;
+}
+
+/* Atravessar a letra: Three.js em aparelhos capazes e cartaz estático como fallback. */
+.letter-portal {
+  position: fixed;
+  z-index: 200;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #07192f;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .72s cubic-bezier(.2,.7,.2,1), visibility .72s;
+}
+.letter-portal[hidden] { display: none; }
+.letter-portal.is-leaving {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.letter-portal canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.letter-portal-still {
+  display: none;
+  position: absolute;
+  inset: 0;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 48%, #234c7a 0, #102c4e 32%, #07192f 72%);
+}
+.letter-portal.is-static .letter-portal-still { display: grid; }
+.letter-portal-still::before,
+.letter-portal-still::after {
+  content: "";
+  position: absolute;
+  width: min(76vw, 600px);
+  aspect-ratio: 1;
+  border: 1px solid #8fb8df3d;
+  border-radius: 50%;
+}
+.letter-portal-still::after {
+  width: min(58vw, 450px);
+  border-color: #8fb8df24;
+}
+.letter-portal-still span {
+  position: relative;
+  z-index: 1;
+  color: #fbf9e4;
+  font: italic 700 min(78vw, 65vh)/.8 "Playfair Display", Georgia, serif;
+  text-shadow: 0 0 60px #8fb8df55;
+}
+.letter-portal-caption {
+  position: absolute;
+  z-index: 3;
+  bottom: max(28px, env(safe-area-inset-bottom));
+  left: 20px;
+  right: 20px;
+  margin: 0;
+  color: #9db8d7;
+  text-align: center;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .2em;
+  pointer-events: none;
+}
+.letter-portal-close {
+  position: absolute;
+  z-index: 4;
+  top: max(22px, env(safe-area-inset-top));
+  right: 22px;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffffff40;
+  border-radius: 50%;
+  color: #fff;
+  background: #ffffff0c;
+  cursor: pointer;
+}
+.letter-portal-close .icon { width: 17px; height: 17px; }
+.letter-portal-close:hover { background: #ffffff22; }
+
+@media (max-width: 640px) {
+  .portal-hint { font-size: 7px; margin-top: 11px; }
+  .spiral-stage { height: 470px; }
+  .spiral-instruction { left: 13px; bottom: 14px; gap: 7px; font-size: 7px; }
+  .spiral-counter { right: 13px; bottom: 14px; font-size: 7px; }
+  .letter-portal-close { right: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portal-letter,
+  .portal-letter::after { transition: none; }
+  .portal-letter:focus-visible::after { opacity: .65; transform: translate(-50%,-50%) scale(1.05); }
+}
