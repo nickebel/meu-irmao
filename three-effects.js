@@ -428,6 +428,7 @@ function setupConstellation(THREE) {
     camera.left=-5*aspect;camera.right=5*aspect;
     camera.top=5;camera.bottom=-5;
     camera.updateProjectionMatrix();
+    constellation.scale.x=Math.min(1,(camera.right-camera.left)/16);
     renderer.setSize(width,height,false);
   }
   resize();
@@ -728,6 +729,7 @@ async function openPortal() {
     if(portal.hidden||thisRun!==portalRunId)return;
     createActualPortal(THREE,thisRun);
   }catch(_){
+    cleanPortal();
     showPortalStill(thisRun);
   }
 }
