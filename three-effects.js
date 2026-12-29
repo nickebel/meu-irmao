@@ -91,6 +91,7 @@ function setupSpiralGallery(THREE) {
   if (!photoButtons.length) return;
 
   stage.hidden = false;
+  stage.style.display = "block";
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({
@@ -101,12 +102,14 @@ function setupSpiralGallery(THREE) {
     });
   } catch (_) {
     stage.hidden = true;
+    stage.style.display = "";
     return;
   }
 
   const bounds = stage.getBoundingClientRect();
   if (!bounds.width || !bounds.height) {
     stage.hidden = true;
+    stage.style.display = "";
     renderer.dispose();
     return;
   }
@@ -179,6 +182,7 @@ function setupSpiralGallery(THREE) {
   });
 
   gallery.classList.add("spiral-ready");
+  stage.style.display = "";
   stage.setAttribute("aria-label", "Galeria tridimensional. Arraste para girar as fotografias ou use as setas do teclado. Clique em uma fotografia para ampliá-la.");
 
   const raycaster = new THREE.Raycaster();
@@ -515,6 +519,7 @@ async function startLetterPortal() {
     portal.classList.remove("is-static");
     createLetterPortalScene(THREE);
   } catch (_) {
+    disposePortalScene();
     showStillPortal();
   }
 }
