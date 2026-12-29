@@ -15,7 +15,7 @@ Paleta principal:
 - Azul-noite: `#132D56`
 - Azul-tinta: `#071326`
 
-A página é responsiva e mantém a galeria fotográfica, a carta expansível, o lightbox e as animações de entrada.
+A página é responsiva e mantém a galeria fotográfica, a carta expansível, o lightbox e as animações de entrada. Os efeitos 3D são aprimoramentos opcionais: a fotografia de abertura e a grade da galeria continuam disponíveis quando WebGL, JavaScript ou a conexão externa não estão disponíveis.
 
 ## Estrutura
 ```
