@@ -584,8 +584,13 @@ html.three-lite-mode .reveal.visible {
 }
 html.three-lite-mode .hero-copy > *,
 html.three-lite-mode .hero-photo-frame,
-html.three-lite-mode .hero-sticker {
+html.three-lite-mode .hero-side-note {
   opacity: 1 !important;
   animation: none !important;
   transform: none;
+}
+html.three-lite-mode .hero-sticker {
+  opacity: 1 !important;
+  animation: none !important;
+  transform: rotate(-12deg);
 }
