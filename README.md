@@ -9,7 +9,7 @@ Uma página-homenagem criada por Nicko para agradecer a Ray por uma amizade que 
 - Azul oceano: `#5B88B2`
 - Azul vivo de destaque: `#253CF4`
 
-O layout é editorial e responsivo, com tipografia grande, serifas em itálico e áreas azuis de impacto. Os efeitos Three.js são: fotografias em planos 3D com parallax, constelação animada no capítulo inicial e um portal com vórtice e túnel que atravessa a letra “o” de “momentos”. Em aparelhos lentos ou com movimento reduzido, o site mantém versões estáticas e leves.
+O layout é editorial e responsivo, com tipografia grande, serifas em itálico, áreas azuis de impacto, fotografias em mosaico e animações discretas.
 
 ## Estrutura
 ```
@@ -17,7 +17,6 @@ O layout é editorial e responsivo, com tipografia grande, serifas em itálico e
 ├── index.html
 ├── styles.css
 ├── script.js
-├── three-effects.js
 └── assets/
     ├── 01-ray-selfie.png
     ├── 02-spfc.png
