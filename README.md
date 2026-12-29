@@ -37,10 +37,10 @@ A experiência foi pensada como um pequeno livro de memórias digital: capa cine
 ## Recursos
 - Layout responsivo para desktop e celular.
 - Capa com constelação em Canvas 2D, sem dependências externas.
-- Barra de progresso de leitura e navegação compacta.
+- Barra de progresso de leitura e navegação compacta, com capítulo ativo destacado.
 - Animações de entrada com respeito a `prefers-reduced-motion`.
-- Galeria com visualizador, navegação por setas, Escape e gesto de deslizar.
-- Carta expansível com estado acessível.
+- Galeria com visualizador, navegação por setas, Escape, gesto de deslizar e pré-carregamento da próxima foto.
+- Carta expansível com estado acessível.\n- Compartilhamento nativo em celulares e cópia do link em outros navegadores.\n- Constelação que pausa quando sai da tela ou quando a aba fica inativa.\n- Conteúdo permanece visível sem JavaScript; as animações são um aprimoramento progressivo.
 - Sem dependência de Three.js ou de bibliotecas JavaScript externas.
 
 ## Publicação
