@@ -50,7 +50,7 @@ function fitCover(context, image, x, y, width, height, focusY = 0.2) {
     sx = (image.width - sw) / 2;
   } else {
     sh = image.width / targetRatio;
-    sy = (image.height - sh) * THREE.MathUtils.clamp(focusY, 0, 1);
+    sy = (image.height - sh) * Math.max(0, Math.min(1, focusY));
   }
   context.drawImage(image, sx, sy, sw, sh, x, y, width, height);
 }
@@ -482,6 +482,7 @@ const portalTrigger=document.querySelector("#letter-portal-trigger");
 const portalClose=document.querySelector("#letter-portal-close");
 const destination=document.querySelector("#nossa-historia");
 let portalRenderer=null;
+let portalScene=null;
 let portalFrame=0;
 let portalTimer=0;
 let portalResize=null;
@@ -494,6 +495,19 @@ function cleanPortal() {
   if(portalTimer)clearTimeout(portalTimer);
   portalTimer=0;
   if(portalResize){window.removeEventListener("resize",portalResize);portalResize=null;}
+  if(portalScene){
+    portalScene.traverse((object)=>{
+      if(object.geometry)object.geometry.dispose();
+      if(object.material){
+        const materials=Array.isArray(object.material)?object.material:[object.material];
+        materials.forEach((material)=>{
+          if(material.map)material.map.dispose();
+          material.dispose();
+        });
+      }
+    });
+    portalScene=null;
+  }
   if(portalRenderer){portalRenderer.dispose();portalRenderer=null;}
 }
 function finishPortal(enterStory=true) {
@@ -531,6 +545,7 @@ function createActualPortal(THREE,runId) {
   catch(_){showPortalStill(runId);return;}
   portalRenderer=renderer;
   const scene=new THREE.Scene();
+  portalScene=scene;
   scene.background=new THREE.Color(0x050f20);
   const camera=new THREE.PerspectiveCamera(48,window.innerWidth/window.innerHeight,.1,100);
   camera.position.set(0,0,12.5);
@@ -697,7 +712,7 @@ function createActualPortal(THREE,runId) {
 }
 
 async function openPortal() {
-  if(!portal||portalOpening||!portal.hidden===false)return;
+  if(!portal||portalOpening||!portal.hidden)return;
   portalOpening=true;
   portalRunId+=1;
   const thisRun=portalRunId;
