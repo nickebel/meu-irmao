@@ -323,6 +323,7 @@ const portalClose = document.querySelector("#letter-portal-close");
 const destination = document.querySelector("#nossa-historia");
 let portalFrame = 0;
 let portalRenderer = null;
+let portalResizeHandler = null;
 let portalFinished = false;
 let portalTimer = 0;
 
@@ -339,12 +340,14 @@ function disposePortalScene() {
 
 function closePortal(enterStory) {
   if (!portal || portal.hidden) return;
+  portalFinished = true;
   disposePortalScene();
   document.body.classList.remove("locked");
   if (enterStory && destination) {
     destination.scrollIntoView({ behavior: "smooth", block: "start" });
   }
   portal.classList.add("is-leaving");
+  if (!enterStory) portalTrigger?.focus();
   window.setTimeout(() => {
     portal.hidden = true;
     portal.classList.remove("is-leaving", "is-static");
@@ -448,7 +451,8 @@ function createLetterPortalScene(THREE) {
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight, false);
   };
-  window.addEventListener("resize", resize);
+  portalResizeHandler = resize;
+  window.addEventListener("resize", portalResizeHandler);
 
   const started = performance.now();
   const duration = 2450;
@@ -474,7 +478,6 @@ function createLetterPortalScene(THREE) {
     } else {
       portalFinished = true;
       closePortal(true);
-      window.removeEventListener("resize", resize);
       glyph.geometry.dispose();
       glyph.material.map.dispose();
       glyph.material.dispose();
@@ -497,6 +500,7 @@ async function startLetterPortal() {
   portal.classList.add("is-static");
   document.body.classList.add("locked");
   portalFinished = false;
+  portalClose?.focus();
 
   if (!canAnimateInThree) {
     showStillPortal();
@@ -506,7 +510,7 @@ async function startLetterPortal() {
   try {
     await document.fonts.ready;
     const THREE = await loadThree();
-    if (portal.hidden) return;
+    if (portal.hidden || portalFinished) return;
     portal.classList.remove("is-static");
     createLetterPortalScene(THREE);
   } catch (_) {
