@@ -1,13 +1,16 @@
 const letterButton = document.querySelector("#open-letter");
 const letterMessage = document.querySelector("#letter-message");
 
+const openIcon = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+const closeIcon = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 7 7 17m0-9v9h9"/></svg>';
+
 letterButton?.addEventListener("click", () => {
   const isOpen = letterButton.getAttribute("aria-expanded") === "true";
   letterButton.setAttribute("aria-expanded", String(!isOpen));
   letterMessage.hidden = isOpen;
   letterButton.innerHTML = isOpen
-    ? 'ABRIR MINHA CARTA <span aria-hidden="true">↗</span>'
-    : 'FECHAR MINHA CARTA <span aria-hidden="true">↙</span>';
+    ? `ABRIR MINHA CARTA ${openIcon}`
+    : `FECHAR MINHA CARTA ${closeIcon}`;
 
   if (!isOpen) {
     window.setTimeout(() => letterMessage.scrollIntoView({ behavior: "smooth", block: "nearest" }), 80);
