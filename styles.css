@@ -416,7 +416,7 @@ to { opacity: 1; transform: rotate(8deg) scale(1); }
     radial-gradient(ellipse at 50% 46%, #294d78 0%, #17365a 34%, #102947 68%, #0b1d34 100%);
   border: 1px solid #294a70;
   box-shadow: 0 24px 70px #122c4f17;
-  touch-action: none;
+  touch-action: pan-y;
   cursor: grab;
   user-select: none;
   -webkit-user-select: none;
