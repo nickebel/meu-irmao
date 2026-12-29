@@ -1,29 +1,26 @@
-# Para Ray — uma amizade que virou família 💙
+# Ray. — Um irmão que a vida escolheu
 
-Uma página-homenagem criada por Nicko para agradecer a Ray por uma amizade que começou em meados de 2021.
+Uma homenagem digital criada por Nicko para Ray: uma amizade que começou em meados de 2021 e se tornou família.
 
-## Visual
-Identidade editorial artística em azul glacial e branco frio, com traços gráficos inspirados em gravura e desenho técnico, grade sutil, granulação analógica e superfícies acetinadas.
+## Direção visual
 
-Paleta principal:
-- Branco: `#FFFFFF`
-- Azul-gelo: `#E8F1F8`
-- Azul-geleira: `#C5DBEE`
-- Azul-ártico: `#8BB0D1`
-- Azul-aço: `#2E5A88`
-- Azul-cobalto: `#1849FF`
-- Azul-noite: `#132D56`
-- Azul-tinta: `#071326`
+A experiência foi pensada como um pequeno livro de memórias digital: capa cinematográfica em azul profundo, superfícies azul-glacial, tipografia editorial, fotografia em destaque, linha do tempo, galeria interativa e uma carta que se abre ao leitor.
 
-A página é responsiva e mantém a galeria fotográfica, a carta expansível, o lightbox e as animações de entrada. Os efeitos 3D são aprimoramentos opcionais: a fotografia de abertura e a grade da galeria continuam disponíveis quando WebGL, JavaScript ou a conexão externa não estão disponíveis.
+### Paleta
+- Azul profundo: `#07182d`
+- Azul noite: `#0b2340`
+- Azul aço: `#174d83`
+- Azul médio: `#6e9fc7`
+- Gelo: `#b9d7ee`
+- Branco frio: `#f4f8fb`
 
 ## Estrutura
 ```
 .
 ├── index.html
 ├── styles.css
-├── effects-3d.css
 ├── script.js
+├── favicon.svg
 └── assets/
     ├── 01-ray-selfie.png
     ├── 02-spfc.png
@@ -37,10 +34,16 @@ A página é responsiva e mantém a galeria fotográfica, a carta expansível, o
     └── 10-event-shirts.png
 ```
 
-## Publicar com GitHub Pages
-1. Abra **Settings → Pages** neste repositório.
-2. Em **Build and deployment**, escolha **Deploy from a branch**.
-3. Selecione a branch `main` e a pasta `/(root)`.
-4. Salve. O GitHub Pages publicará a página quando o deploy terminar.
+## Recursos
+- Layout responsivo para desktop e celular.
+- Capa com constelação em Canvas 2D, sem dependências externas.
+- Barra de progresso de leitura e navegação compacta.
+- Animações de entrada com respeito a `prefers-reduced-motion`.
+- Galeria com visualizador, navegação por setas, Escape e gesto de deslizar.
+- Carta expansível com estado acessível.
+- Sem dependência de Three.js ou de bibliotecas JavaScript externas.
 
-> As fotos são pessoais. Antes de divulgar o endereço do site, confira se Ray está confortável com a publicação delas e da homenagem.
+## Publicação
+O site é publicado pelo GitHub Pages a partir da branch `main`, na raiz do repositório.
+
+> As fotografias são pessoais. Antes de compartilhar o endereço publicamente, confirme se Ray está confortável com a publicação das imagens.
