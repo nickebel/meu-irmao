@@ -3,18 +3,16 @@
 Uma página-homenagem criada por Nicko para agradecer a Ray por uma amizade que começou em meados de 2021.
 
 ## Visual
-A identidade visual combina editorial retro-futurista e surrealismo de alto contraste, com alternância entre papel claro, carvão e azul-noturno, grafismos orbitais, granulação analógica e detalhes metálicos.
+Direção editorial analógica com alto contraste, paleta monocromática azul-marinho e grafite, granulação de filme e acabamento acetinado nos cards, botões e blocos.
 
-Paleta principal:
-- Papel: `#FAFAFA`
-- Carvão: `#0F1115`
-- Azul-noturno: `#0B192C`
-- Bronze: `#8C5A3C`
-- Café: `#2A1B14`
-- Dourado envelhecido: `#C69249`
-- Ciano elétrico: `#00A8E8`
-- Laranja: `#FF6B2B`
-- Vermelho profundo: `#A82024`
+Paleta estrita:
+- Preto profundo: `#090B0E`
+- Azul-marinho noturno: `#0D1B2A`
+- Azul-marinho de apoio: `#152942`
+- Grafite: `#1F242D`
+- Grafite claro: `#363D4A`
+- Branco: `#FFFFFF`
+- Branco suave: `#F2F4F7`
 
 A página é responsiva e mantém a galeria fotográfica, a carta expansível, o lightbox e as animações de entrada.
 
