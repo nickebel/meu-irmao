@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#253cf4">
   <meta name="description" content="Uma pequena homenagem a Ray — por uma amizade que começou em 2021 e virou família.">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=6">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=7">
   <title>Para Ray, meu irmão. — Nicko</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=8">
-  <script src="script.js?v=7" defer></script>
-  <script type="module" src="three-effects.js?v=2"></script>
+  <link rel="stylesheet" href="styles.css?v=9">
+  <script src="script.js?v=8" defer></script>
+  <script type="module" src="three-effects.js?v=3"></script>
 </head>
 <body>
   <div class="page-grain" aria-hidden="true"></div>
@@ -26,8 +26,7 @@
     <section class="hero section-wrap" id="inicio">
       <div class="hero-copy">
         <p class="eyebrow"><span class="eyebrow-line"></span> DESDE MEADOS DE 2021</p>
-        <h1>Tem gente que vira <em><button class="portal-letter" id="letter-portal-trigger" type="button" aria-label="Entrar na nossa história pela letra F">f</button>amília</em> sem precisar ter o mesmo sangue.</h1>
-        <p class="portal-hint">TOQUE NA LETRA F PARA ENTRAR NA NOSSA HISTÓRIA</p>
+        <h1>Tem gente que vira <em>família</em> sem precisar ter o mesmo sangue.</h1>
         <p class="hero-intro">Ray, essa é uma pequena forma de dizer obrigado por ser muito mais do que um amigo. Você é o irmão que a vida colocou no meu caminho.</p>
         <a class="round-link" href="#nossa-historia" aria-label="Conhecer nossa história"><span>CONHEÇA NOSSA HISTÓRIA</span><svg class="icon icon-arrow-down" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m0 0-6-6m6 6 6-6"/></svg></a>
       </div>
@@ -43,6 +42,22 @@
     </section>
 
     <section class="blue-intro" id="nossa-historia">
+      <canvas class="constellation-canvas" id="constellation-canvas" aria-hidden="true"></canvas>
+      <svg class="constellation-still" viewBox="0 0 1000 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g fill="none" stroke="#9fc8ef" stroke-width="1.4" opacity=".45">
+          <path d="M74 110 154 72 228 124 303 82 380 156 466 120 552 178 630 118 710 153 798 86 900 130"/>
+          <path d="M154 72 170 212 228 124 270 290 380 156 405 330 466 120 552 178 590 320 710 153 760 300 798 86 900 130"/>
+          <path d="M74 110 170 212 270 290 405 330 590 320 760 300 900 130"/>
+        </g>
+        <g fill="#d8ecff">
+          <circle cx="74" cy="110" r="3"/><circle cx="154" cy="72" r="4"/><circle cx="228" cy="124" r="3"/>
+          <circle cx="303" cy="82" r="2.5"/><circle cx="380" cy="156" r="4"/><circle cx="466" cy="120" r="3"/>
+          <circle cx="552" cy="178" r="4"/><circle cx="630" cy="118" r="2.5"/><circle cx="710" cy="153" r="4"/>
+          <circle cx="798" cy="86" r="3"/><circle cx="900" cy="130" r="4"/><circle cx="170" cy="212" r="2.5"/>
+          <circle cx="270" cy="290" r="3"/><circle cx="405" cy="330" r="2.5"/><circle cx="590" cy="320" r="3"/>
+          <circle cx="760" cy="300" r="2.5"/>
+        </g>
+      </svg>
       <div class="section-wrap blue-intro-inner">
         <p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> CAPÍTULO 01 · O COMEÇO</p>
         <div class="blue-intro-grid">
@@ -109,14 +124,14 @@
       <div class="gallery-heading">
         <div>
           <p class="eyebrow"><span class="eyebrow-line"></span> CAPÍTULO 04 · NOSSO PEQUENO ÁLBUM</p>
-          <h2>Um monte de momentos.<br><em>Uma amizade inteira.</em></h2>
+          <h2>Um monte de m<button class="portal-letter portal-letter-round" id="letter-portal-trigger" type="button" aria-label="Abrir o portal pela letra O">o</button>mentos.<br><em>Uma amizade inteira.</em></h2>
+          <p class="portal-hint gallery-portal-hint">TOQUE NA LETRA O PARA ATRAVESSAR A NOSSA HISTÓRIA</p>
         </div>
-        <p>Explore as lembranças e selecione uma fotografia para ampliar; em aparelhos compatíveis, você também pode girar a galeria em 3D.</p>
+        <p>As fotografias ganham profundidade e se movem com você. Passe o cursor ou mova o celular para explorar.</p>
       </div>
-      <div class="spiral-stage" id="spiral-stage" hidden role="group" tabindex="0" aria-label="Galeria tridimensional. Arraste para girar as fotografias ou use as setas do teclado.">
-        <canvas id="spiral-canvas" aria-hidden="true"></canvas>
-        <div class="spiral-instruction"><span class="spiral-grip" aria-hidden="true"><i></i><i></i><i></i></span> ARRASTE PARA GIRAR <span aria-hidden="true">·</span> CLIQUE PARA AMPLIAR</div>
-        <div class="spiral-counter" aria-hidden="true">01 — 10</div>
+      <div class="depth-gallery-stage" id="depth-gallery-stage" hidden>
+        <canvas id="depth-gallery-canvas" aria-hidden="true"></canvas>
+        <div class="depth-gallery-note"><span class="depth-indicator"></span> MEMÓRIAS EM CAMADAS <span>·</span> MOVA PARA EXPLORAR</div>
       </div>
       <div class="photo-grid">
         <button class="photo-tile tile-tall" data-lightbox="assets/01-ray-selfie.png" data-alt="Uma selfie sorrindo"><img src="assets/01-ray-selfie.png" alt="Uma selfie sorrindo" loading="lazy"><span>01 — um sorriso conhecido</span></button>
@@ -171,8 +186,15 @@
 
   <div class="letter-portal" id="letter-portal" hidden role="dialog" aria-modal="true" aria-label="Portal para a nossa história">
     <canvas id="letter-portal-canvas" aria-hidden="true"></canvas>
-    <div class="letter-portal-still" aria-hidden="true"><span>f</span></div>
-    <p class="letter-portal-caption">ATRAVESSANDO UMA LETRA. ENTRANDO EM UMA HISTÓRIA.</p>
+    <div class="letter-portal-still" aria-hidden="true">
+      <div class="portal-static-halo"></div>
+      <div class="portal-static-ring">
+        <div class="portal-static-opening"><img src="assets/10-event-shirts.png" alt=""></div>
+      </div>
+      <div class="portal-static-orbit portal-static-orbit-one"></div>
+      <div class="portal-static-orbit portal-static-orbit-two"></div>
+    </div>
+    <p class="letter-portal-caption">DO OUTRO LADO, MAIS UMA PARTE DA NOSSA HISTÓRIA.</p>
     <button class="letter-portal-close" id="letter-portal-close" type="button" aria-label="Fechar portal">
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg>
     </button>
