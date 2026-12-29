@@ -48,9 +48,6 @@ button { font: inherit; }
 .hero-sticker { position: absolute; z-index: 1; left: -1%; bottom: 10%; width: 145px; height: 145px; border-radius: 50%; background: var(--electric); color: white; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-12deg); box-shadow: 0 12px 32px #122c4f24; }
 .hero-sticker span { font-size: 7px; letter-spacing: .19em; font-weight: 800; }
 .hero-sticker strong { font-family: var(--serif); font-style: italic; font-size: 25px; line-height: .95; text-align: center; font-weight: 500; }
-.hero-sticker-badge { position: absolute; right: 16px; top: 16px; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 4px; background: #35b77c; color: #fff; transform: rotate(8deg); box-shadow: 0 3px 8px #122c4f26; }
-.hero-sticker-badge .icon { width: 16px; height: 16px; stroke-width: 2.3; }
-.icon-bond { fill: none; stroke: currentColor; stroke-width: 2.35; stroke-linecap: round; }
 .hero-side-note { position: absolute; right: -2px; bottom: 14%; line-height: 1.8; color: var(--ocean); writing-mode: vertical-rl; transform: rotate(180deg); }
 .hero-bottom { position: absolute; bottom: 28px; left: 0; right: 0; display: flex; justify-content: space-between; color: #8b98a6; font-size: 8px; }
 .hero-bottom .icon { width: 12px; height: 12px; margin-left: 4px; vertical-align: -3px; }
@@ -261,9 +258,6 @@ button { font: inherit; }
   animation: sticker-drift 7s ease-in-out 1s infinite;
   transform-origin: 50% 50%;
 }
-.hero-sticker-badge {
-  animation: badge-arrive .65s cubic-bezier(.2,.8,.2,1) .85s both;
-}
 .hero-side-note {
   animation: soft-appear 1s ease .7s both;
 }
@@ -280,9 +274,7 @@ button { font: inherit; }
   0%, 100% { transform: rotate(-12deg) translateY(0); }
   50% { transform: rotate(-9deg) translateY(-8px); }
 }
-@keyframes badge-arrive {
-  from { opacity: 0; transform: rotate(8deg) scale(.65); }
-  to { opacity: 1; transform: rotate(8deg) scale(1); }
+to { opacity: 1; transform: rotate(8deg) scale(1); }
 }
 @keyframes soft-appear {
   from { opacity: 0; }
@@ -333,7 +325,7 @@ button { font: inherit; }
   .hero-copy > .round-link,
   .hero-photo-frame,
   .hero-sticker,
-  .hero-sticker-badge,
+
   .hero-side-note {
     opacity: 1;
     animation: none !important;
