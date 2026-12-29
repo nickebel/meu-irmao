@@ -41,16 +41,7 @@ function closeLightbox() {
 document.querySelectorAll("[data-lightbox]").forEach((button) => {
   button.addEventListener("click", () => openLightbox(button));
 });
-document.addEventListener("memory:open", (event) => {
-  const photo = event.detail;
-  if (!photo || !photo.src || !lightbox || !lightboxImage) return;
-  previouslyFocusedElement = document.querySelector("#depth-gallery-stage") || document.activeElement;
-  lightboxImage.src = photo.src;
-  lightboxImage.alt = photo.alt || "Fotografia da nossa história";
-  lightbox.hidden = false;
-  document.body.classList.add("locked");
-  closeLightboxButton?.focus();
-});
+
 closeLightboxButton?.addEventListener("click", closeLightbox);
 lightbox?.addEventListener("click", (event) => {
   if (event.target === lightbox) closeLightbox();
