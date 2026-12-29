@@ -637,3 +637,8 @@ html.three-lite-mode .letter-portal.is-static .portal-static-orbit {
     transition: none;
   }
 }
+
+@media (max-width: 640px) {
+  .gallery-heading { gap: 18px; }
+  .gallery-portal-hint { line-height: 1.65; }
+}
