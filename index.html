@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=9">
-  <script src="script.js?v=8" defer></script>
-  <script type="module" src="three-effects.js?v=3"></script>
+  <script src="script.js?v=9" defer></script>
+  <script type="module" src="three-effects.js?v=4"></script>
 </head>
 <body>
   <div class="page-grain" aria-hidden="true"></div>
@@ -127,9 +127,9 @@
           <h2>Um monte de m<button class="portal-letter portal-letter-round" id="letter-portal-trigger" type="button" aria-label="Abrir o portal pela letra O">o</button>mentos.<br><em>Uma amizade inteira.</em></h2>
           <p class="portal-hint gallery-portal-hint">TOQUE NA LETRA O PARA ATRAVESSAR A NOSSA HISTÓRIA</p>
         </div>
-        <p>As fotografias ganham profundidade e se movem com você. Passe o cursor ou mova o celular para explorar.</p>
+        <p>As fotografias ganham profundidade e se movem com você. Mova o cursor ou toque e arraste para explorar.</p>
       </div>
-      <div class="depth-gallery-stage" id="depth-gallery-stage" hidden>
+      <div class="depth-gallery-stage" id="depth-gallery-stage" tabindex="0" role="group" aria-label="Galeria de fotografias com profundidade. Mova o cursor ou toque e arraste para explorar. Selecione uma foto para ampliar." hidden>
         <canvas id="depth-gallery-canvas" aria-hidden="true"></canvas>
         <div class="depth-gallery-note"><span class="depth-indicator"></span> MEMÓRIAS EM CAMADAS <span>·</span> MOVA PARA EXPLORAR</div>
       </div>
