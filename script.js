@@ -49,7 +49,7 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && lightbox && !lightbox.hidden) closeLightbox();
 });
 
-const revealItems = document.querySelectorAll(".story-card, .blue-photo-strip, .photo-tile, .thank-you-copy");
+const revealItems = document.querySelectorAll(".section-heading, .gallery-heading, .blue-intro-grid, .blue-photo-strip, .story-card, .thank-you h2, .thank-you-copy, .photo-tile, .letter-label, .letter-content, .footer");
 if ("IntersectionObserver" in window) {
   const observer = new IntersectionObserver((entries, currentObserver) => {
     entries.forEach((entry) => {
@@ -59,7 +59,8 @@ if ("IntersectionObserver" in window) {
       }
     });
   }, { threshold: 0.12 });
-  revealItems.forEach((item) => {
+  revealItems.forEach((item, index) => {
+    item.style.setProperty("--reveal-delay", `${(index % 4) * 75}ms`);
     item.classList.add("reveal");
     observer.observe(item);
   });
