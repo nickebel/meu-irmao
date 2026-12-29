@@ -17,6 +17,7 @@ const webglAvailable = (() => {
   }
 })();
 const canAnimateInThree = !reducedMotion && !lowPowerDevice && webglAvailable;
+if (!canAnimateInThree) document.documentElement.classList.add("three-lite-mode");
 
 let threePromise;
 function loadThree() {
@@ -534,12 +535,14 @@ if (canAnimateInThree) {
       try {
         const THREE = await loadThree();
         setupSpiralGallery(THREE);
+        if (!gallery.classList.contains("spiral-ready")) document.documentElement.classList.add("three-lite-mode");
       } catch (_) {
+        document.documentElement.classList.add("three-lite-mode");
         /* O mosaico fotográfico original continua visível como fallback. */
       }
     }, { rootMargin: "240px 0px" });
     lazyObserver.observe(gallery);
   } else if (gallery) {
-    loadThree().then(setupSpiralGallery).catch(() => {});
+    loadThree().then(setupSpiralGallery).catch(() => document.documentElement.classList.add("three-lite-mode"));
   }
 }
