@@ -44,7 +44,7 @@ document.querySelectorAll("[data-lightbox]").forEach((button) => {
 document.addEventListener("memory:open", (event) => {
   const photo = event.detail;
   if (!photo || !photo.src || !lightbox || !lightboxImage) return;
-  previouslyFocusedElement = document.querySelector("#spiral-stage") || document.activeElement;
+  previouslyFocusedElement = document.querySelector("#depth-gallery-stage") || document.activeElement;
   lightboxImage.src = photo.src;
   lightboxImage.alt = photo.alt || "Fotografia da nossa história";
   lightbox.hidden = false;
