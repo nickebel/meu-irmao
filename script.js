@@ -12,6 +12,37 @@
 
   if (year) year.textContent = String(new Date().getFullYear());
 
+  // Compartilhamento nativo no celular e cópia do endereço nos demais navegadores.
+  const shareButton = document.getElementById('share-page');
+  const shareFeedback = document.getElementById('share-feedback');
+
+  shareButton?.addEventListener('click', async () => {
+    const shareData = {
+      title: document.title,
+      text: 'Uma história de amizade, cuidado e família.',
+      url: window.location.href
+    };
+
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData);
+        if (shareFeedback) shareFeedback.textContent = 'OBRIGADO POR COMPARTILHAR.';
+      } catch (error) {
+        if (error?.name !== 'AbortError' && shareFeedback) {
+          shareFeedback.textContent = 'NÃO FOI POSSÍVEL ABRIR O COMPARTILHAMENTO.';
+        }
+      }
+      return;
+    }
+
+    try {
+      await navigator.clipboard.writeText(shareData.url);
+      if (shareFeedback) shareFeedback.textContent = 'LINK COPIADO PARA A ÁREA DE TRANSFERÊNCIA.';
+    } catch {
+      if (shareFeedback) shareFeedback.textContent = 'COPIE O ENDEREÇO DIRETAMENTE DO NAVEGADOR.';
+    }
+  });
+
   // Barra de progresso: acompanha a leitura sem depender de bibliotecas.
   let scrollTicking = false;
   const updateScrollProgress = () => {
@@ -58,8 +89,33 @@
   });
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') closeMenu();
+    if (event.key === 'Escape' && menuToggle?.getAttribute('aria-expanded') === 'true') {
+      closeMenu();
+      menuToggle.focus();
+    }
   });
+
+  // Navegação acompanha o capítulo que está no campo de leitura.
+  const navLinks = Array.from(mainNav?.querySelectorAll('a[href^="#"]') || []);
+  const navSections = navLinks
+    .map((link) => ({ link, section: document.getElementById(decodeURIComponent(link.getAttribute('href').slice(1))) }))
+    .filter((item) => item.section);
+
+  if ('IntersectionObserver' in window && navSections.length) {
+    const navObserver = new IntersectionObserver((entries) => {
+      const visibleEntry = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (!visibleEntry) return;
+
+      navSections.forEach(({ link, section }) => {
+        if (section === visibleEntry.target) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }, { rootMargin: '-22% 0px -62% 0px', threshold: [0, .1, .25, .5] });
+
+    navSections.forEach(({ section }) => navObserver.observe(section));
+  }
 
   // Revelação suave conforme cada capítulo entra na tela.
   const revealItems = document.querySelectorAll('.reveal');
@@ -81,7 +137,7 @@
     revealItems.forEach((item) => item.classList.add('is-visible'));
   }
 
-  // Pequena constelação em canvas na capa. Se canvas falhar, a capa continua normal.
+  // Pequena constelação em canvas. A animação pausa fora da tela e com a aba inativa.
   const sky = document.getElementById('memory-sky');
   if (sky) {
     const context = sky.getContext('2d');
@@ -89,7 +145,10 @@
       let width = 0;
       let height = 0;
       let stars = [];
-      let frame = 0;
+      let frameId = null;
+      let inViewport = true;
+
+      const canAnimateSky = () => !reduceMotion && inViewport && !document.hidden;
 
       const resizeSky = () => {
         const bounds = sky.getBoundingClientRect();
@@ -111,6 +170,7 @@
       };
 
       const drawSky = (time) => {
+        frameId = null;
         context.clearRect(0, 0, width, height);
         stars.forEach((star) => {
           const pulse = reduceMotion ? 1 : .72 + Math.sin(time * star.speed + star.phase) * .28;
@@ -119,18 +179,45 @@
           context.fillStyle = 'rgba(213,235,250,' + (star.alpha * pulse) + ')';
           context.fill();
         });
-        if (!reduceMotion) frame = window.requestAnimationFrame(drawSky);
+        if (canAnimateSky()) frameId = window.requestAnimationFrame(drawSky);
+      };
+
+      const stopSky = () => {
+        if (frameId !== null) {
+          window.cancelAnimationFrame(frameId);
+          frameId = null;
+        }
+      };
+
+      const startSky = () => {
+        if (reduceMotion) {
+          drawSky(0);
+          return;
+        }
+        if (canAnimateSky() && frameId === null) frameId = window.requestAnimationFrame(drawSky);
       };
 
       resizeSky();
       drawSky(0);
-      if (!reduceMotion) {
-        window.addEventListener('resize', () => {
-          window.cancelAnimationFrame(frame);
-          resizeSky();
-          drawSky(0);
-        }, { passive: true });
+
+      if ('IntersectionObserver' in window && !reduceMotion) {
+        const skyObserver = new IntersectionObserver((entries) => {
+          inViewport = entries[0].isIntersecting;
+          if (inViewport) startSky();
+          else stopSky();
+        }, { rootMargin: '120px 0px' });
+        skyObserver.observe(sky);
       }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stopSky();
+        else startSky();
+      });
+
+      window.addEventListener('resize', () => {
+        resizeSky();
+        if (reduceMotion) drawSky(0);
+      }, { passive: true });
     }
   }
 
@@ -190,7 +277,17 @@
     if (!photoButtons.length) return;
     activePhoto = (index + photoButtons.length) % photoButtons.length;
     const button = photoButtons[activePhoto];
+    lightboxImage.classList.add('is-loading');
+    lightboxImage.onload = () => lightboxImage.classList.remove('is-loading');
+    lightboxImage.onerror = () => lightboxImage.classList.remove('is-loading');
     lightboxImage.src = button.dataset.image;
+
+    // Pré-carrega a próxima fotografia para a navegação ficar imediata.
+    const nextPhoto = photoButtons[(activePhoto + 1) % photoButtons.length];
+    if (nextPhoto?.dataset.image) {
+      const preload = new Image();
+      preload.src = nextPhoto.dataset.image;
+    }
     lightboxImage.alt = button.querySelector('img')?.alt || button.dataset.title || 'Fotografia da galeria';
     lightboxTitle.textContent = button.dataset.title || 'Uma lembrança nossa';
     lightboxCount.textContent = String(activePhoto + 1).padStart(2, '0') + ' / ' + String(photoButtons.length).padStart(2, '0');
@@ -238,8 +335,14 @@
   document.addEventListener('keydown', (event) => {
     if (!lightbox || lightbox.hidden) return;
     if (event.key === 'Escape') closeLightbox();
-    if (event.key === 'ArrowRight') renderPhoto(activePhoto + 1);
-    if (event.key === 'ArrowLeft') renderPhoto(activePhoto - 1);
+    if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      renderPhoto(activePhoto + 1);
+    }
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      renderPhoto(activePhoto - 1);
+    }
     if (event.key === 'Tab') {
       const focusable = [closeLightboxButton, previousButton, nextButton].filter(Boolean);
       const first = focusable[0];
