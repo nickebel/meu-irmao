@@ -1,9 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
-  <title id="title">Para Ray — amizade que virou família</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <circle cx="29" cy="36" r="27" fill="#253CF4"/>
-  <path d="M29 45s-14-8.1-14-18.1c0-6 7.1-9 14-1.8 6.9-7.2 14-4.2 14 1.8C43 36.9 29 45 29 45Z" fill="#fff"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="3.8">
+    <circle cx="25" cy="34" r="7.2"/>
+    <circle cx="34" cy="34" r="7.2"/>
+  </g>
   <g transform="rotate(8 52.5 12.5)">
     <rect x="42.5" y="2.5" width="20" height="20" rx="4" fill="#35B77C"/>
-    <path d="M52.5 6.5v12m-6-6h12m-10.25-4.25 8.5 8.5m0-8.5-8.5 8.5" fill="none" stroke="#fff" stroke-width="1.65" stroke-linecap="round"/>
+    <g fill="none" stroke="#FFFFFF" stroke-width="1.8">
+      <circle cx="50.5" cy="12.5" r="3.2"/>
+      <circle cx="54.5" cy="12.5" r="3.2"/>
+    </g>
   </g>
 </svg>
