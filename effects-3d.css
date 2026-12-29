@@ -1,0 +1,318 @@
+/* Efeitos 3D opcionais: a versão estática permanece visível sem JavaScript/WebGL. */
+.ray-portal {
+  position: relative;
+  min-height: calc(88svh - 76px);
+  background: var(--azul-tinta);
+  border-bottom: 1.5px solid var(--line-light);
+  z-index: 2;
+}
+
+.ray-portal-sticky {
+  position: relative;
+  top: auto;
+  height: calc(88svh - 76px);
+  min-height: 500px;
+  width: 100%;
+  overflow: hidden;
+  background: var(--azul-tinta);
+}
+
+.ray-portal-canvas {
+  display: none;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+
+.ray-portal-fallback {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--azul-tinta);
+}
+
+.ray-portal-fallback img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  filter: saturate(.72) brightness(.44) contrast(1.06);
+}
+
+.ray-portal-fallback::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(7,19,38,.48), transparent 58%),
+    linear-gradient(0deg, rgba(7,19,38,.48), transparent 58%);
+  pointer-events: none;
+}
+
+.ray-portal-fallback-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 13px;
+  text-align: center;
+  color: var(--bg-claro);
+  padding: 24px;
+}
+
+.ray-portal-kicker,
+.ray-portal-sub {
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: .2em;
+  color: var(--azul-geleira);
+}
+
+.ray-portal-word {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: clamp(5rem, 21vw, 13rem);
+  line-height: .84;
+  letter-spacing: -.055em;
+  text-shadow: 0 12px 44px rgba(7,19,38,.34);
+}
+
+.ray-portal-ui {
+  position: absolute;
+  inset: auto 0 26px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 5.2vw;
+  pointer-events: none;
+  transition: opacity .35s var(--ease);
+}
+
+.ray-portal-hint,
+.ray-portal-skip {
+  color: var(--azul-geleira);
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.ray-portal-skip {
+  pointer-events: auto;
+  color: var(--bg-claro);
+  padding: 11px 16px;
+  border: 1.5px solid rgba(197,219,238,.55);
+  border-radius: 2px;
+  background: var(--satin-dark), rgba(7,19,38,.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 4px 4px 0 rgba(7,19,38,.32);
+  transition: background .25s ease, border-color .25s ease, transform .25s var(--ease);
+}
+
+.ray-portal-skip:hover {
+  border-color: var(--bg-claro);
+  background: var(--satin-dark), var(--azul-cobalto);
+  transform: translateY(-2px);
+}
+
+.ray-portal.webgl-active {
+  height: 230vh;
+  min-height: 0;
+}
+
+.ray-portal.webgl-active .ray-portal-sticky {
+  position: sticky;
+  top: 76px;
+  height: calc(100svh - 76px);
+  min-height: 0;
+}
+
+.ray-portal.webgl-active .ray-portal-canvas {
+  display: block;
+}
+
+.ray-portal.webgl-active .ray-portal-fallback {
+  display: none;
+}
+
+html.is-static-fallback .ray-portal {
+  height: auto;
+  min-height: calc(88svh - 76px);
+}
+
+/* Galeria em espiral: a grade original só é substituída após a criação do renderer. */
+.spiral-stage {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: clamp(460px, 70svh, 640px);
+  margin: 0 0 22px;
+  overflow: hidden;
+  border: 1.8px solid var(--azul-tinta);
+  border-radius: 3px;
+  background:
+    linear-gradient(125deg, rgba(197,219,238,.12), transparent 42%),
+    radial-gradient(circle at 50% 44%, var(--azul-noite) 0%, var(--azul-tinta) 78%);
+  box-shadow: 7px 7px 0 rgba(46,90,136,.24), 0 20px 50px rgba(7,19,38,.16);
+}
+
+.spiral-stage[hidden] {
+  display: none !important;
+}
+
+.spiral-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+  outline: none;
+}
+
+.spiral-canvas:active {
+  cursor: grabbing;
+}
+
+.spiral-hud {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 42px minmax(0,1fr) 42px;
+  align-items: center;
+  gap: 15px;
+  width: min(620px, calc(100% - 36px));
+  padding: 12px 14px;
+  border: 1px solid rgba(197,219,238,.35);
+  border-radius: 3px;
+  background: rgba(7,19,38,.76);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 12px 32px rgba(7,19,38,.22);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transform: translateX(-50%);
+}
+
+.spiral-nav {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(197,219,238,.48);
+  border-radius: 2px;
+  color: var(--bg-claro);
+  background: linear-gradient(145deg, rgba(255,255,255,.14), rgba(255,255,255,.035));
+  font: 400 22px/1 var(--sans);
+  cursor: pointer;
+  transition: color .2s ease, background .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.spiral-nav:hover {
+  color: var(--bg-claro);
+  border-color: var(--bg-claro);
+  background: var(--azul-cobalto);
+  transform: translateY(-2px);
+}
+
+.spiral-meta {
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.spiral-caption {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--bg-claro);
+  font: italic 400 23px/1.05 var(--display);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.spiral-tip {
+  color: var(--azul-geleira);
+  font: 500 8px/1.4 var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.spiral-active .photo-grid {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .ray-portal {
+    min-height: calc(82svh - 64px);
+  }
+
+  .ray-portal-sticky {
+    height: calc(82svh - 64px);
+    min-height: 440px;
+  }
+
+  .ray-portal.webgl-active {
+    height: 190vh;
+  }
+
+  .ray-portal.webgl-active .ray-portal-sticky {
+    top: 64px;
+    height: calc(100svh - 64px);
+  }
+
+  .ray-portal-ui {
+    bottom: 17px;
+    padding-inline: 19px;
+  }
+
+  .ray-portal-hint,
+  .ray-portal-skip {
+    font-size: 8px;
+  }
+
+  .spiral-stage {
+    height: 520px;
+  }
+
+  .spiral-hud {
+    bottom: 12px;
+    grid-template-columns: 38px minmax(0,1fr) 38px;
+    gap: 8px;
+    width: calc(100% - 20px);
+    padding: 9px;
+  }
+
+  .spiral-nav {
+    width: 38px;
+    height: 38px;
+  }
+
+  .spiral-caption {
+    font-size: 19px;
+  }
+
+  .spiral-tip {
+    font-size: 7px;
+    letter-spacing: .06em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ray-portal-skip,
+  .spiral-nav {
+    transition: none;
+  }
+}
